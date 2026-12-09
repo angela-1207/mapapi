@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="출발지와 도착지를 검색하고 두 장소 사이의 직선거리를 확인해 보세요."
+    />
+    <meta name="theme-color" content="#f6f8f6" />
+    <title>어디까지? — 거리 계산기</title>
+    <link rel="preconnect" href="https://nominatim.openstreetmap.org" />
+    <link rel="preconnect" href="https://www.openstreetmap.org" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="어디까지? 홈">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>어디까지?</span>
+        </a>
+        <span class="topbar-note">장소 사이의 거리를 간편하게</span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> DISTANCE FINDER</div>
+        <h1 id="page-title">어디서 어디까지,<br /><span>얼마나 멀까요?</span></h1>
+        <p class="hero-copy">
+          장소 이름을 검색하고 두 지점 사이의 거리를 확인해 보세요.
+        </p>
+
+        <section class="calculator" aria-label="거리 계산">
+          <div class="fields">
+            <div class="location-field" data-field="origin">
+              <label for="origin">출발지</label>
+              <div class="input-wrap">
+                <span class="pin pin-origin" aria-hidden="true"></span>
+                <input
+                  id="origin"
+                  name="origin"
+                  type="search"
+                  placeholder="예: 서울역"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="origin-suggestions"
+                  aria-expanded="false"
+                />
+                <button class="clear-button" type="button" aria-label="출발지 지우기" hidden>
+                  ×
+                </button>
+              </div>
+              <ul class="suggestions" id="origin-suggestions" role="listbox" hidden></ul>
+              <p class="field-message" aria-live="polite"></p>
+            </div>
+
+            <div class="route-connector" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="location-field" data-field="destination">
+              <label for="destination">도착지</label>
+              <div class="input-wrap">
+                <span class="pin pin-destination" aria-hidden="true"></span>
+                <input
+                  id="destination"
+                  name="destination"
+                  type="search"
+                  placeholder="예: 부산역"
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-controls="destination-suggestions"
+                  aria-expanded="false"
+                />
+                <button class="clear-button" type="button" aria-label="도착지 지우기" hidden>
+                  ×
+                </button>
+              </div>
+              <ul class="suggestions" id="destination-suggestions" role="listbox" hidden></ul>
+              <p class="field-message" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <button class="swap-button" type="button" aria-label="출발지와 도착지 바꾸기">
+            <span aria-hidden="true">↕</span>
+          </button>
+
+          <div class="result" id="result" aria-live="polite" aria-atomic="true" hidden>
+            <div class="result-topline">
+              <span class="result-label">두 장소 사이의 거리</span>
+              <span class="distance-type">직선거리</span>
+            </div>
+            <p class="distance"><span id="distance-value">—</span><span class="distance-unit">km</span></p>
+            <div class="result-locations">
+              <span id="origin-result"></span>
+              <span class="result-arrow" aria-hidden="true">→</span>
+              <span id="destination-result"></span>
+            </div>
+            <a class="map-link" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
+              지도에서 보기 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+
+        <p class="privacy-note">
+          <span aria-hidden="true">✦</span>
+          검색은 OpenStreetMap에서 제공하며, 이 서비스는 검색 내용을 저장하지 않아요.
+        </p>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 어디까지?</span>
+        <span>지도 데이터 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> 기여자</span>
+      </footer>
+    </main>
+  </body>
+</html>
